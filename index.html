@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DivFast - Planos de Divulgação Semanal com Vídeos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #3a86ff;
+            --secondary-color: #8338ec;
+            --accent-color: #ff006e;
+            --dark-color: #1a1a2e;
+            --light-color: #f8f9fa;
+            --success-color: #06d6a0;
+            --warning-color: #ffd166;
+            --gradient: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        }
+        
+        body {
+            background-color: #f5f7ff;
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: var(--dark-color);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        
+        .logo-icon {
+            background: var(--gradient);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+        }
+        
+        .logo-text {
+            color: white;
+            font-size: 26px;
+            font-weight: 800;
+        }
+        
+        .logo-text span {
+            color: var(--primary-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            font-size: 16px;
+        }
+        
+        nav a:hover {
+            color: var(--primary-color);
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: white;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .cta-button {
+            background: var(--gradient);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(58, 134, 255, 0.3);
+        }
+        
+        .cta-button.secondary {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        /* Páginas - Sistema de Roteamento */
+        .page {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+            min-height: calc(100vh - 200px);
+        }
+        
+        .page.active {
+            display: block;
+            opacity: 1;
+        }
+        
+        /* Home Page */
+        .hero {
+            padding: 100px 0;
+            background: linear-gradient(rgba(26, 26, 46, 0.9), rgba(26, 26, 46, 0.9)), url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+        
+        .highlight {
+            color: var(--primary-color);
+            font-weight: 800;
+        }
+        
+        .price-tag {
+            background: var(--accent-color);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.4rem;
+            display: inline-block;
+            margin: 20px 0;
+        }
+        
+        /* Plans Page */
+        .plans-section {
+            padding: 80px 0;
+            background: #f5f7ff;
+        }
+        
+        .plans-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .plans-header h2 {
+            font-size: 2.8rem;
+            color: var(--dark-color);
+            margin-bottom: 15px;
+        }
+        
+        .plans-header p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .plans-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .plan-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .plan-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.12);
+        }
+        
+        .plan-card.popular {
+            border: 3px solid var(--primary-color);
+            transform: scale(1.05);
+        }
+        
+        .plan-card.popular:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+        
+        .popular-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--accent-color);
+            color: white;
+            padding: 8px 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border-bottom-left-radius: 15px;
+        }
+        
+        .plan-duration {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .plan-price {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .plan-videos {
+            font-size: 1.3rem;
+            color: var(--accent-color);
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+        
+        .plan-features {
+            list-style: none;
+            margin: 25px 0;
+            text-align: left;
+            flex-grow: 1;
+        }
+        
+        .plan-features li {
+            margin-bottom: 12px;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .plan-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success-color);
+            font-weight: bold;
+        }
+        
+        .plan-value {
+            background: #f8fbff;
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 20px;
+            border: 2px solid #e3e9ff;
+        }
+        
+        .plan-value .value-text {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .plan-value .value-amount {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--success-color);
+        }
+        
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+        
+        .whatsapp-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+            color: white;
+        }
+        
+        .whatsapp-btn.small {
+            padding: 10px 20px;
+            font-size: 1rem;
+            width: auto;
+        }
+        
+        /* Auth Pages */
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+            padding: 50px 0;
+        }
+        
+        .auth-box {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+        
+        .auth-box h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--dark-color);
+            font-size: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5eb;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .auth-links {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .auth-links a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        /* Dashboard */
+        .dashboard-header {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .welcome-message h2 {
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+        
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        
+        .stat-card .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .stat-card .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .dashboard-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .action-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .action-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 30px;
+            color: white;
+        }
+        
+        /* Requirements */
+        .requirements-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .requirements-list {
+            margin-top: 30px;
+        }
+        
+        .requirement-item {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .requirement-item h4 {
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+        
+        /* Reports Section */
+        .reports-section {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .report-samples {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .report-sample {
+            background: #f8fbff;
+            border-radius: 15px;
+            padding: 25px;
+            border: 2px solid #e3e9ff;
+        }
+        
+        .report-sample h4 {
+            color: var(--dark-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 70px 0 30px;
+            margin-top: 100px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            color: white;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-column a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: var(--primary-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .plan-card.popular {
+                transform: scale(1);
+            }
+            
+            .plan-card.popular:hover {
+                transform: translateY(-10px);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .auth-box {
+                padding: 30px 20px;
+            }
+            
+            .dashboard-actions {
+                grid-template-columns: 1fr;
+            }
+            
+            .requirements-container {
+                padding: 25px;
+            }
+        }
+        
+        /* Warning Box */
+        .warning-box {
+            background: #fff8e6;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .warning-box h4 {
+            color: #856404;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Comparison Table */
+        .comparison-table {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 60px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            overflow-x: auto;
+        }
+        
+        .comparison-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .comparison-table th {
+            background: var(--gradient);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .comparison-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            text-align: center;
+        }
+        
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .comparison-table .feature {
+            text-align: left;
+            font-weight: 600;
+            background: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo" onclick="showPage('home')">
+                <div class="logo-icon">D</div>
+                <div class="logo-text">Div<span>Fast</span></div>
+            </div>
+            
+            <nav id="main-nav">
+                <ul>
+                    <li><a href="#" onclick="showPage('home'); return false;">Home</a></li>
+                    <li><a href="#" onclick="showPage('plans'); return false;">Planos</a></li>
+                    <li><a href="#" onclick="showPage('requirements'); return false;">Requisitos</a></li>
+                    <li><a href="#" onclick="showPage('reports'); return false;">Relatórios</a></li>
+                    <li><a href="#" onclick="showPage('login'); return false;">Entrar</a></li>
+                </ul>
+            </nav>
+            
+            <div id="user-menu" class="user-menu" style="display: none;">
+                <div class="user-avatar" onclick="showPage('dashboard')">U</div>
+                <button class="cta-button secondary" onclick="logout()">Sair</button>
+            </div>
+            
+            <button id="signup-btn" class="cta-button" onclick="showPage('signup')">Começar Agora</button>
+        </div>
+    </header>
+
+    <!-- Páginas do Sistema -->
+    <main>
+        <!-- Página Inicial -->
+        <section id="home-page" class="page active">
+            <div class="hero">
+                <div class="container">
+                    <h1>Divulgação <span class="highlight">Completa</span> com Vídeos</h1>
+                    <p>Planos semanais completos: <strong>vídeos criados + divulgação automática 24/7</strong>. Escolha o melhor plano para seu negócio!</p>
+                    
+                    <div class="price-tag">
+                        <i class="fas fa-video"></i> Planos a partir de R$ 150
+                    </div>
+                    
+                    <button class="cta-button" onclick="showPage('plans')">Ver Todos os Planos</button>
+                </div>
+            </div>
+            
+            <!-- Features Section -->
+            <div id="features" style="padding: 100px 0; background: white;">
+                <div class="container">
+                    <div class="section-title">
+                        <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 15px; color: var(--dark-color);">Tudo Incluído nos Planos</h2>
+                        <p style="text-align: center; font-size: 1.2rem; color: #666; max-width: 700px; margin: 0 auto 40px;">Vídeos criados + divulgação automática + relatórios diários</p>
+                    </div>
+                    
+                    <div class="dashboard-actions">
+                        <div class="action-card" onclick="showPage('requirements')">
+                            <div class="action-icon">
+                                <i class="fas fa-key"></i>
+                            </div>
+                            <h3>Forneça Seus Acessos</h3>
+                            <p>Envie-nos os logins das suas redes sociais via WhatsApp</p>
+                        </div>
+                        
+                        <div class="action-card" onclick="openWhatsApp('videos')">
+                            <div class="action-icon">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <h3>Nós Criamos os Vídeos</h3>
+                            <p>Criamos todos os vídeos do seu plano</p>
+                            <button class="whatsapp-btn small" onclick="openWhatsApp('videos')">
+                                <i class="fab fa-whatsapp"></i> Ver amostras
+                            </button>
+                        </div>
+                        
+                        <div class="action-card" onclick="showPage('plans')">
+                            <div class="action-icon">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <h3>Robô Divulga 24/7</h3>
+                            <p>Divulgação automática em todas as suas redes</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-table">
+                        <h3 style="text-align: center; margin-bottom: 30px; color: var(--dark-color);">Comparativo dos Planos</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Recurso</th>
+                                    <th>1 Semana</th>
+                                    <th>2 Semanas</th>
+                                    <th>3 Semanas</th>
+                                    <th>4 Semanas</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="feature">Investimento</td>
+                                    <td>R$ 150</td>
+                                    <td>R$ 310</td>
+                                    <td>R$ 599</td>
+                                    <td>R$ 759</td>
+                                </tr>
+                                <tr>
+                                    <td class="feature">Vídeos Criados</td>
+                                    <td>+10 vídeos</td>
+                                    <td>+20 vídeos</td>
+                                    <td>+32 vídeos</td>
+                                    <td>+67 vídeos</td>
+                                </tr>
+                                <tr>
+                                    <td class="feature">Divulgação 24/7</td>
+                                    <td>✓ 7 dias</td>
+                                    <td>✓ 14 dias</td>
+                                    <td>✓ 21 dias</td>
+                                    <td>✓ 28 dias</td>
+                                </tr>
+                                <tr>
+                                    <td class="feature">Relatórios Diários</td>
+                                    <td>✓</td>
+                                    <td>✓</td>
+                                    <td>✓</td>
+                                    <td>✓</td>
+                                </tr>
+                                <tr>
+                                    <td class="feature">Suporte WhatsApp</td>
+                                    <td>✓</td>
+                                    <td>✓</td>
+                                    <td>✓ Prioritário</td>
+                                    <td>✓ VIP</td>
+                                </tr>
+                                <tr>
+                                    <td class="feature">Custo por vídeo</td>
+                                    <td>R$ 15</td>
+                                    <td>R$ 15,50</td>
+                                    <td>R$ 18,72</td>
+                                    <td>R$ 11,33</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Página de Planos -->
+        <section id="plans-page" class="page">
+            <div class="plans-section">
+                <div class="container">
+                    <div class="plans-header">
+                        <h2>Planos Semanais Completos</h2>
+                        <p>Tudo incluído: vídeos criados + divulgação automática 24/7 + relatórios diários</p>
+                    </div>
+                    
+                    <div class="plans-container">
+                        <!-- Plano 1 Semana -->
+                        <div class="plan-card">
+                            <div class="plan-duration">1 SEMANA</div>
+                            <div class="plan-price">R$ 150</div>
+                            <div class="plan-videos">+10 Vídeos Criados</div>
+                            
+                            <ul class="plan-features">
+                                <li>+10 vídeos profissionais criados</li>
+                                <li>Divulgação automática por 7 dias</li>
+                                <li>Robô trabalhando 24 horas/dia</li>
+                                <li>Relatórios diários via WhatsApp</li>
+                                <li>Publicação em 5+ redes sociais</li>
+                                <li>Suporte via WhatsApp</li>
+                                <li>Agendamento automático</li>
+                            </ul>
+                            
+                            <div class="plan-value">
+                                <div class="value-text">Custo por vídeo:</div>
+                                <div class="value-amount">R$ 15/vídeo</div>
+                            </div>
+                            
+                            <button class="whatsapp-btn" onclick="openWhatsApp('plan1')">
+                                <i class="fab fa-whatsapp"></i> Contratar Plano 1 Semana
+                            </button>
+                        </div>
+                        
+                        <!-- Plano 2 Semanas (Mais Popular) -->
+                        <div class="plan-card popular">
+                            <div class="popular-badge">MAIS POPULAR</div>
+                            <div class="plan-duration">2 SEMANAS</div>
+                            <div class="plan-price">R$ 310</div>
+                            <div class="plan-videos">+20 Vídeos Criados</div>
+                            
+                            <ul class="plan-features">
+                                <li>+20 vídeos profissionais criados</li>
+                                <li>Divulgação automática por 14 dias</li>
+                                <li>Robô trabalhando 24 horas/dia</li>
+                                <li>Relatórios diários via WhatsApp</li>
+                                <li>Publicação em 5+ redes sociais</li>
+                                <li>Suporte prioritário WhatsApp</li>
+                                <li>Agendamento automático</li>
+                                <li>Otimização de horários</li>
+                            </ul>
+                            
+                            <div class="plan-value">
+                                <div class="value-text">Custo por vídeo:</div>
+                                <div class="value-amount">R$ 15,50/vídeo</div>
+                            </div>
+                            
+                            <button class="whatsapp-btn" onclick="openWhatsApp('plan2')">
+                                <i class="fab fa-whatsapp"></i> Contratar Plano 2 Semanas
+                            </button>
+                        </div>
+                        
+                        <!-- Plano 3 Semanas -->
+                        <div class="plan-card">
+                            <div class="plan-duration">3 SEMANAS</div>
+                            <div class="plan-price">R$ 599</div>
+                            <div class="plan-videos">+32 Vídeos Criados</div>
+                            
+                            <ul class="plan-features">
+                                <li>+32 vídeos profissionais criados</li>
+                                <li>Divulgação automática por 21 dias</li>
+                                <li>Robô trabalhando 24 horas/dia</li>
+                                <li>Relatórios diários via WhatsApp</li>
+                                <li>Publicação em 5+ redes sociais</li>
+                                <li>Suporte prioritário WhatsApp</li>
+                                <li>Agendamento automático</li>
+                                <li>Otimização de horários</li>
+                                <li>Análise de concorrência</li>
+                            </ul>
+                            
+                            <div class="plan-value">
+                                <div class="value-text">Custo por vídeo:</div>
+                                <div class="value-amount">R$ 18,72/vídeo</div>
+                            </div>
+                            
+                            <button class="whatsapp-btn" onclick="openWhatsApp('plan3')">
+                                <i class="fab fa-whatsapp"></i> Contratar Plano 3 Semanas
+                            </button>
+                        </div>
+                        
+                        <!-- Plano 4 Semanas -->
+                        <div class="plan-card">
+                            <div class="plan-duration">4 SEMANAS</div>
+                            <div class="plan-price">R$ 759</div>
+                            <div class="plan-videos">+67 Vídeos Criados</div>
+                            
+                            <ul class="plan-features">
+                                <li>+67 vídeos profissionais criados</li>
+                                <li>Divulgação automática por 28 dias</li>
+                                <li>Robô trabalhando 24 horas/dia</li>
+                                <li>Relatórios diários via WhatsApp</li>
+                                <li>Publicação em 5+ redes sociais</li>
+                                <li>Suporte VIP WhatsApp 24h</li>
+                                <li>Agendamento automático</li>
+                                <li>Otimização de horários</li>
+                                <li>Análise de concorrência</li>
+                                <li>Estratégia personalizada</li>
+                                <li>Relatório final detalhado</li>
+                            </ul>
+                            
+                            <div class="plan-value">
+                                <div class="value-text">Custo por vídeo:</div>
+                                <div class="value-amount">R$ 11,33/vídeo</div>
+                            </div>
+                            
+                            <button class="whatsapp-btn" onclick="openWhatsApp('plan4')">
+                                <i class="fab fa-whatsapp"></i> Contratar Plano 4 Semanas
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 60px;">
+                        <h3 style="margin-bottom: 20px; color: var(--dark-color);">Por que escolher o DivFast?</h3>
+                        <div style="max-width: 800px; margin: 0 auto; text-align: left;">
+                            <p><strong>✅ Tudo incluído:</strong> Você não precisa criar vídeos nem gerenciar publicações. Fazemos tudo por você!</p>
+                            <p><strong>✅ Economia:</strong> No plano de 4 semanas, cada vídeo custa apenas R$ 11,33 - muito abaixo do mercado!</p>
+                            <p><strong>✅ Resultados:</strong> Seu conteúdo divulgado 24/7 nas principais redes sociais.</p>
+                            <p><strong>✅ Simplicidade:</strong> Forneça seus acessos uma vez e nosso robô faz todo o trabalho.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Página de Requisitos -->
+        <section id="requirements-page" class="page">
+            <div class="container">
+                <div class="dashboard-header">
+                    <div class="welcome-message">
+                        <h2>Requisitos para Começar</h2>
+                        <p>Forneça seus acessos uma vez e nosso robô faz todo o trabalho!</p>
+                    </div>
+                    <button class="whatsapp-btn small" onclick="openWhatsApp('requirements')">
+                        <i class="fab fa-whatsapp"></i> Enviar requisitos
+                    </button>
+                </div>
+                
+                <div class="requirements-container">
+                    <h3>Informações Necessárias</h3>
+                    <p>Para que nosso robô possa divulgar automaticamente, precisamos que você nos forneça os seguintes dados via WhatsApp:</p>
+                    
+                    <div class="requirements-list">
+                        <div class="requirement-item">
+                            <h4>Instagram</h4>
+                            <p><strong>Login:</strong> Seu nome de usuário ou e-mail</p>
+                            <p><strong>Senha:</strong> Sua senha atual da conta</p>
+                            <p><strong>Importante:</strong> A conta precisa ser profissional</p>
+                            <button class="whatsapp-btn small" onclick="openWhatsApp('requirements')" style="margin-top: 10px;">
+                                <i class="fab fa-whatsapp"></i> Enviar agora
+                            </button>
+                        </div>
+                        
+                        <div class="requirement-item">
+                            <h4>Facebook</h4>
+                            <p><strong>Login:</strong> E-mail ou número de telefone</p>
+                            <p><strong>Senha:</strong> Sua senha atual da conta</p>
+                            <p><strong>Importante:</strong> Precisamos de acesso à sua página</p>
+                            <button class="whatsapp-btn small" onclick="openWhatsApp('requirements')" style="margin-top: 10px;">
+                                <i class="fab fa-whatsapp"></i> Enviar agora
+                            </button>
+                        </div>
+                        
+                        <div class="requirement-item">
+                            <h4>TikTok</h4>
+                            <p><strong>Login:</strong> Nome de usuário ou e-mail</p>
+                            <p><strong>Senha:</strong> Sua senha atual da conta</p>
+                            <button class="whatsapp-btn small" onclick="openWhatsApp('requirements')" style="margin-top: 10px;">
+                                <i class="fab fa-whatsapp"></i> Enviar agora
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="warning-box" style="margin-top: 30px;">
+                        <h4><i class="fas fa-shield-alt"></i> Segurança Total</h4>
+                        <p>Suas credenciais são usadas exclusivamente para a automação da divulgação. Armazenamos tudo de forma segura e não compartilhamos com terceiros.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Página de Relatórios -->
+        <section id="reports-page" class="page">
+            <div class="reports-section">
+                <div class="container">
+                    <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 15px; color: var(--dark-color);">Relatórios de Desempenho</h2>
+                    <p style="text-align: center; font-size: 1.2rem; color: #666; max-width: 700px; margin: 0 auto 40px;">Acompanhe diariamente como está indo a divulgação da sua empresa</p>
+                    
+                    <div class="report-samples">
+                        <div class="report-sample">
+                            <h4><i class="fas fa-chart-line"></i> Relatório Diário</h4>
+                            <p><strong>Enviado todos os dias via WhatsApp</strong></p>
+                            <ul style="margin: 15px 0;">
+                                <li>Vídeos publicados no dia</li>
+                                <li>Total de visualizações</li>
+                                <li>Curtidas e comentários</li>
+                                <li>Compartilhamentos</li>
+                                <li>Novos seguidores</li>
+                            </ul>
+                            <button class="whatsapp-btn small" onclick="openWhatsApp('reports')" style="margin-top: 10px;">
+                                <i class="fab fa-whatsapp"></i> Ver relatórios
+                            </button>
+                        </div>
+                        
+                        <div class="report-sample">
+                            <h4><i class="fas fa-chart-pie"></i> Relatório Semanal</h4>
+                            <p><strong>Análise completa toda semana</strong></p>
+                            <ul style="margin: 15px 0;">
+                                <li>Desempenho por rede social</li>
+                                <li>Melhores horários para postar</li>
+                                <li>Crescimento do público</li>
+                                <li>Taxa de engajamento</li>
+                                <li>Comparativo semanal</li>
+                            </ul>
+                            <button class="whatsapp-btn small" onclick="openWhatsApp('reports')" style="margin-top: 10px;">
+                                <i class="fab fa-whatsapp"></i> Ver relatórios
+                            </button>
+                        </div>
+                        
+                        <div class="report-sample">
+                            <h4><i class="fas fa-file-alt"></i> Relatório Final</h4>
+                            <p><strong>Ao término do seu plano</strong></p>
+                            <ul style="margin: 15px 0;">
+                                <li>Resultados totais do período</li>
+                                <li>Metas alcançadas</li>
+                                <li>Análise da concorrência</li>
+                                <li>Recomendações para continuar</li>
+                                <li>ROI estimado da divulgação</li>
+                            </ul>
+                            <button class="whatsapp-btn small" onclick="openWhatsApp('reports')" style="margin-top: 10px;">
+                                <i class="fab fa-whatsapp"></i> Ver relatórios
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 50px;">
+                        <h3 style="margin-bottom: 20px;">Exemplo de Relatório Diário</h3>
+                        <div style="background: #f8f9fa; border-radius: 15px; padding: 25px; max-width: 600px; margin: 0 auto; text-align: left;">
+                            <p><strong>📊 RELATÓRIO DIVFAST - 15/11/2023</strong></p>
+                            <p>✅ <strong>3 vídeos publicados hoje</strong> (total do plano: 15/32)</p>
+                            <p>👁️ <strong>Total de visualizações hoje:</strong> 1.245</p>
+                            <p>❤️ <strong>Curtidas recebidas:</strong> 187</p>
+                            <p>💬 <strong>Comentários:</strong> 32</p>
+                            <p>🔄 <strong>Compartilhamentos:</strong> 45</p>
+                            <p>📈 <strong>Novos seguidores hoje:</strong> +28</p>
+                            <p>🏆 <strong>Vídeo mais popular:</strong> "Como economizar 30% em serviços"</p>
+                            <p>⏰ <strong>Melhor horário:</strong> 18h-20h (589 visualizações)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Página de Cadastro -->
+        <section id="signup-page" class="page">
+            <div class="auth-container">
+                <div class="auth-box">
+                    <h2>Escolher Plano DivFast</h2>
+                    
+                    <div class="form-group">
+                        <label for="signup-name">Nome da Empresa</label>
+                        <input type="text" id="signup-name" placeholder="Nome da sua empresa">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup-email">E-mail</label>
+                        <input type="email" id="signup-email" placeholder="empresa@email.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup-phone">Telefone/WhatsApp</label>
+                        <input type="tel" id="signup-phone" placeholder="Seu número com WhatsApp">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup-plan">Escolha seu Plano</label>
+                        <select id="signup-plan">
+                            <option value="plan1">1 Semana - R$ 150 (+10 vídeos)</option>
+                            <option value="plan2">2 Semanas - R$ 310 (+20 vídeos)</option>
+                            <option value="plan3">3 Semanas - R$ 599 (+32 vídeos)</option>
+                            <option value="plan4">4 Semanas - R$ 759 (+67 vídeos)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="warning-box">
+                        <h4><i class="fas fa-info-circle"></i> Como funciona:</h4>
+                        <p>1. Escolha seu plano</p>
+                        <p>2. Você será redirecionado para o WhatsApp</p>
+                        <p>3. Envie suas credenciais de redes sociais</p>
+                        <p>4. Nós criamos os vídeos e iniciamos a divulgação</p>
+                    </div>
+                    
+                    <button class="whatsapp-btn" style="width: 100%;" onclick="signup()">
+                        <i class="fab fa-whatsapp"></i> Escolher Plano e Ir para WhatsApp
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Página de Login -->
+        <section id="login-page" class="page">
+            <div class="auth-container">
+                <div class="auth-box">
+                    <h2>Acessar DivFast</h2>
+                    
+                    <div class="form-group">
+                        <label for="login-email">E-mail</label>
+                        <input type="email" id="login-email" placeholder="empresa@email.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-password">Senha</label>
+                        <input type="password" id="login-password" placeholder="Sua senha">
+                    </div>
+                    
+                    <button class="cta-button" style="width: 100%;" onclick="login()">Entrar</button>
+                    
+                    <div style="text-align: center; margin-top: 30px;">
+                        <p>Novo no DivFast?</p>
+                        <a href="#" onclick="showPage('signup'); return false;" class="cta-button secondary" style="margin-top: 10px;">Escolher Plano</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard -->
+        <section id="dashboard-page" class="page">
+            <div class="container">
+                <div class="dashboard-header">
+                    <div class="welcome-message">
+                        <h2>Dashboard da <span id="user-name">Sua Empresa</span></h2>
+                        <p>Plano ativo: <span id="user-plan">3 Semanas - R$ 599</span></p>
+                    </div>
+                    <div class="plan-info">
+                        <div class="stat-card">
+                            <div class="stat-value" id="videos-created">15</div>
+                            <div class="stat-label">Vídeos Criados</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-value" id="videos-published">12</div>
+                        <div class="stat-label">Vídeos Publicados</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-value" id="total-views">8.4k</div>
+                        <div class="stat-label">Visualizações</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-value" id="engagement-rate">8.7%</div>
+                        <div class="stat-label">Engajamento</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-value" id="new-followers">+189</div>
+                        <div class="stat-label">Novos Seguidores</div>
+                    </div>
+                </div>
+                
+                <div class="warning-box">
+                    <h4><i class="fas fa-robot"></i> Status do Plano</h4>
+                    <p><strong>Plano:</strong> 3 Semanas - R$ 599 (+32 vídeos)</p>
+                    <p><strong>Progresso:</strong> 15/32 vídeos criados</p>
+                    <p><strong>Tempo restante:</strong> 14 dias</p>
+                    <p><strong>Próximo relatório:</strong> Hoje às 20:00 via WhatsApp</p>
+                    <button class="whatsapp-btn small" onclick="openWhatsApp('status')" style="margin-top: 10px;">
+                        <i class="fab fa-whatsapp"></i> Ver status completo
+                    </button>
+                </div>
+                
+                <h3 style="margin: 40px 0 20px; color: var(--dark-color);">Ações Rápidas</h3>
+                
+                <div class="dashboard-actions">
+                    <div class="action-card" onclick="openWhatsApp('myvideos')">
+                        <div class="action-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <h3>Ver Meus Vídeos</h3>
+                        <p>Veja os vídeos que criamos para sua empresa</p>
+                        <button class="whatsapp-btn small" style="margin-top: 15px;">
+                            <i class="fab fa-whatsapp"></i> Ver no WhatsApp
+                        </button>
+                    </div>
+                    
+                    <div class="action-card" onclick="openWhatsApp('reports')">
+                        <div class="action-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Ver Relatórios</h3>
+                        <p>Acesse seus relatórios de desempenho</p>
+                        <button class="whatsapp-btn small" style="margin-top: 15px;">
+                            <i class="fab fa-whatsapp"></i> Ver no WhatsApp
+                        </button>
+                    </div>
+                    
+                    <div class="action-card" onclick="openWhatsApp('renew')">
+                        <div class="action-icon">
+                            <i class="fas fa-sync-alt"></i>
+                        </div>
+                        <h3>Renovar Plano</h3>
+                        <p>Contrate mais tempo de divulgação</p>
+                        <button class="whatsapp-btn small" style="margin-top: 15px;">
+                            <i class="fab fa-whatsapp"></i> Renovar no WhatsApp
+                        </button>
+                    </div>
+                    
+                    <div class="action-card" onclick="openWhatsApp('support')">
+                        <div class="action-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h3>Suporte</h3>
+                        <p>Fale com nossa equipe de suporte</p>
+                        <button class="whatsapp-btn small" style="margin-top: 15px;">
+                            <i class="fab fa-whatsapp"></i> Falar no WhatsApp
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="logo" style="margin-bottom: 25px;">
+                        <div class="logo-icon">D</div>
+                        <div class="logo-text">Div<span>Fast</span></div>
+                    </div>
+                    <p>DivFast - Planos semanais completos com vídeos criados + divulgação automática 24/7.</p>
+                    <div style="margin-top: 20px;">
+                        <a href="https://wa.me/244956326840" class="whatsapp-btn small" target="_blank">
+                            <i class="fab fa-whatsapp"></i> WhatsApp: +244 956 326 840
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Nossos Planos</h3>
+                    <ul>
+                        <li>1 Semana: R$ 150 (+10 vídeos)</li>
+                        <li>2 Semanas: R$ 310 (+20 vídeos)</li>
+                        <li>3 Semanas: R$ 599 (+32 vídeos)</li>
+                        <li>4 Semanas: R$ 759 (+67 vídeos)</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contato</h3>
+                    <ul>
+                        <li><a href="https://wa.me/244956326840" target="_blank">WhatsApp</a></li>
+                        <li><a href="#" onclick="showPage('signup'); return false;">Escolher Plano</a></li>
+                        <li><a href="#" onclick="openWhatsApp('videos'); return false;">Ver amostras de vídeos</a></li>
+                        <li><a href="#" onclick="showPage('reports'); return false;">Relatórios</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Informações</h3>
+                    <ul>
+                        <li>Funcionamento: 24 horas</li>
+                        <li>Vídeos: Incluídos em todos os planos</li>
+                        <li>Divulgação: Automática 24/7</li>
+                        <li>Relatórios: Diários no WhatsApp</li>
+                        <li>Suporte: Via WhatsApp</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 DivFast. Todos os direitos reservados. | Planos semanais com vídeos criados + divulgação automática | WhatsApp: +244 956 326 840</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sistema de Estado da Aplicação
+        const appState = {
+            isLoggedIn: false,
+            currentUser: null,
+            currentPlan: {
+                name: "3 Semanas - R$ 599",
+                duration: "3 semanas",
+                price: 599,
+                videosTotal: 32,
+                videosCreated: 15,
+                videosPublished: 12
+            },
+            stats: {
+                totalViews: "8.4k",
+                engagement: "8.7%",
+                newFollowers: "+189"
+            }
+        };
+
+        // Função para abrir WhatsApp com diferentes mensagens
+        function openWhatsApp(action) {
+            let message = "";
+            let phone = "244956326840";
+            
+            switch(action) {
+                case 'plan1':
+                    message = "Olá! Gostaria de contratar o plano de 1 Semana por R$150 com +10 vídeos criados.";
+                    break;
+                case 'plan2':
+                    message = "Olá! Gostaria de contratar o plano de 2 Semanas por R$310 com +20 vídeos criados.";
+                    break;
+                case 'plan3':
+                    message = "Olá! Gostaria de contratar o plano de 3 Semanas por R$599 com +32 vídeos criados.";
+                    break;
+                case 'plan4':
+                    message = "Olá! Gostaria de contratar o plano de 4 Semanas por R$759 com +67 vídeos criados.";
+                    break;
+                case 'videos':
+                    message = "Olá! Gostaria de ver amostras dos vídeos que vocês criam para os planos do DivFast.";
+                    break;
+                case 'myvideos':
+                    message = "Olá! Gostaria de ver os vídeos que vocês criaram para minha empresa.";
+                    break;
+                case 'reports':
+                    message = "Olá! Gostaria de ver os relatórios de desempenho da minha divulgação.";
+                    break;
+                case 'requirements':
+                    message = "Olá! Gostaria de enviar minhas credenciais para iniciar a divulgação automática.";
+                    break;
+                case 'status':
+                    message = "Olá! Gostaria de verificar o status atual da minha divulgação e do meu plano.";
+                    break;
+                case 'renew':
+                    message = "Olá! Gostaria de renovar/contratar um novo plano de divulgação.";
+                    break;
+                case 'support':
+                    message = "Olá! Preciso de ajuda/suporte com minha divulgação no DivFast.";
+                    break;
+                default:
+                    message = "Olá! Gostaria de saber mais sobre os planos do DivFast.";
+            }
+            
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        // Sistema de Navegação
+        function showPage(pageId) {
+            // Esconder todas as páginas
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Mostrar página solicitada
+            document.getElementById(`${pageId}-page`).classList.add('active');
+            
+            // Atualizar navegação baseada no login
+            updateNavigation();
+            
+            // Se for dashboard, atualizar estatísticas
+            if (pageId === 'dashboard') {
+                updateDashboard();
+            }
+            
+            // Scroll para o topo
+            window.scrollTo(0, 0);
+        }
+
+        function updateNavigation() {
+            const userMenu = document.getElementById('user-menu');
+            const signupBtn = document.getElementById('signup-btn');
+            const mainNav = document.getElementById('main-nav');
+            
+            if (appState.isLoggedIn && appState.currentUser) {
+                userMenu.style.display = 'flex';
+                signupBtn.style.display = 'none';
+                
+                // Atualizar menu de navegação para usuário logado
+                mainNav.innerHTML = `
+                    <ul>
+                        <li><a href="#" onclick="showPage('dashboard'); return false;">Dashboard</a></li>
+                        <li><a href="#" onclick="openWhatsApp('myvideos'); return false;">Meus Vídeos</a></li>
+                        <li><a href="#" onclick="openWhatsApp('reports'); return false;">Relatórios</a></li>
+                        <li><a href="#" onclick="showPage('plans'); return false;">Planos</a></li>
+                    </ul>
+                `;
+                
+                // Atualizar nome do usuário
+                if (appState.currentUser.company) {
+                    document.getElementById('user-name').textContent = appState.currentUser.company;
+                }
+            } else {
+                userMenu.style.display = 'none';
+                signupBtn.style.display = 'block';
+                
+                // Menu para visitantes
+                mainNav.innerHTML = `
+                    <ul>
+                        <li><a href="#" onclick="showPage('home'); return false;">Home</a></li>
+                        <li><a href="#" onclick="showPage('plans'); return false;">Planos</a></li>
+                        <li><a href="#" onclick="openWhatsApp('videos'); return false;">Vídeos</a></li>
+                        <li><a href="#" onclick="showPage('reports'); return false;">Relatórios</a></li>
+                        <li><a href="#" onclick="showPage('login'); return false;">Entrar</a></li>
+                    </ul>
+                `;
+            }
+        }
+
+        // Sistema de Cadastro/Escolha de Plano
+        function signup() {
+            const company = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const phone = document.getElementById('signup-phone').value;
+            const plan = document.getElementById('signup-plan').value;
+            
+            if (!company || !email || !phone) {
+                alert('Por favor, preencha todos os campos.');
+                return;
+            }
+            
+            let planName = "";
+            let planPrice = "";
+            let planVideos = "";
+            
+            switch(plan) {
+                case 'plan1':
+                    planName = "1 Semana";
+                    planPrice = "R$ 150";
+                    planVideos = "+10 vídeos";
+                    break;
+                case 'plan2':
+                    planName = "2 Semanas";
+                    planPrice = "R$ 310";
+                    planVideos = "+20 vídeos";
+                    break;
+                case 'plan3':
+                    planName = "3 Semanas";
+                    planPrice = "R$ 599";
+                    planVideos = "+32 vídeos";
+                    break;
+                case 'plan4':
+                    planName = "4 Semanas";
+                    planPrice = "R$ 759";
+                    planVideos = "+67 vídeos";
+                    break;
+            }
+            
+            // Redirecionar para WhatsApp com informações pré-preenchidas
+            const message = `Olá DivFast! Gostaria de contratar o plano ${planName} (${planPrice} - ${planVideos}).\n\n` +
+                           `*Empresa:* ${company}\n` +
+                           `*E-mail:* ${email}\n` +
+                           `*Telefone:* ${phone}\n\n` +
+                           `Podemos conversar sobre os detalhes?`;
+            
+            openWhatsApp(plan);
+            
+            // Simular cadastro para demo
+            appState.currentUser = {
+                company: company,
+                email: email,
+                phone: phone,
+                plan: planName
+            };
+            
+            appState.isLoggedIn = true;
+            
+            // Mostrar dashboard após 2 segundos (para demo)
+            setTimeout(() => {
+                showPage('dashboard');
+            }, 2000);
+        }
+
+        function login() {
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            if (!email || !password) {
+                alert('Por favor, preencha todos os campos.');
+                return;
+            }
+            
+            // Simular login para demo
+            appState.currentUser = {
+                company: "Minha Empresa",
+                email: email
+            };
+            
+            appState.isLoggedIn = true;
+            
+            // Mostrar dashboard
+            showPage('dashboard');
+        }
+
+        function logout() {
+            appState.isLoggedIn = false;
+            appState.currentUser = null;
+            
+            // Mostrar página inicial
+            showPage('home');
+        }
+
+        // Dashboard Functions
+        function updateDashboard() {
+            // Atualizar informações do plano
+            document.getElementById('user-plan').textContent = appState.currentPlan.name;
+            document.getElementById('videos-created').textContent = appState.currentPlan.videosCreated;
+            document.getElementById('videos-published').textContent = appState.currentPlan.videosPublished;
+            
+            // Atualizar estatísticas
+            document.getElementById('total-views').textContent = appState.stats.totalViews;
+            document.getElementById('engagement-rate').textContent = appState.stats.engagement;
+            document.getElementById('new-followers').textContent = appState.stats.newFollowers;
+        }
+
+        // Configurar todos os botões WhatsApp
+        document.addEventListener('DOMContentLoaded', function() {
+            updateNavigation();
+            
+            // Configurar WhatsApp links
+            setupWhatsAppLinks();
+        });
+
+        function setupWhatsAppLinks() {
+            console.log("Links WhatsApp configurados para: +244 956 326 840");
+        }
+
+        // Simular dados iniciais
+        window.onload = function() {
+            // Dados já estão configurados no appState
+        };
+    </script>
+</body>
+</html>
